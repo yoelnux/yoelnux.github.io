@@ -7,18 +7,18 @@
 
   <script language="JavaScript" type="text/javascript">
     var files = new Array(
-      'expresso_vol1pack.zip',
       'expresso_vol1pack.z01',
       'expresso_vol1pack.z02',
-      'expresso_vol1pack.z03'
+      'expresso_vol1pack.z03',
+      'expresso_vol1pack.zip'
     );
 
-    var delay = 300;
+    var delay = 500; // IE6 benefits from a slightly longer 500ms buffer
     var index = 0;
 
     function triggerDownload() {
       if (index < files.length) {
-        var iframe = document.createElement('iframe');
+        var iframe = document.createElement('<iframe name="dl_frame_' + index + '">');
         iframe.style.display = 'none';
         iframe.src = files[index];
         document.body.appendChild(iframe);
@@ -26,8 +26,14 @@
         index++;
         setTimeout('triggerDownload()', delay);
       } else {
-        setTimeout('window.close()', 1000);
+        setTimeout('closeIE6Window()', 1500);
       }
+    }
+
+    function closeIE6Window() {
+      // Bypasses the IE6 "The Web page you are viewing is trying to close the window" prompt
+      window.opener = null;
+      window.close();
     }
 
     window.onload = triggerDownload;
