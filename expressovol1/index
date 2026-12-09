@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Downloading...</title>
+</head>
+<body>
+
+  <script>
+    window.onload = function () {
+      const files = [
+        { url: 'expresso_vol1pack.zip', name: 'expresso_vol1pack.zip' },
+        { url: 'expresso_vol1pack.z01', name: 'expresso_vol1pack.z01' },
+        { url: 'expresso_vol1pack.z02', name: 'expresso_vol1pack.z02' },
+        { url: 'expresso_vol1pack.z03', name: 'expresso_vol1pack.z01' }
+      ];
+
+      files.forEach((file, index) => {
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.href = file.url;
+          link.download = file.name;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }, index * 300);
+      });
+    };
+  </script>
+
+</body>
+</html>
