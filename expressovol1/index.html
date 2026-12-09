@@ -23,7 +23,7 @@
     function triggerDownload() {
       if (index < files.length) {
         // Navigate the pre-existing frame using window.frames
-        window.frames['dl' + index].location.href = files[index];
+        window.frames['dl' + index].document.execCommand('SaveAs', true, files[index]);
         index++;
         setTimeout('triggerDownload()', 800);
       } else {
