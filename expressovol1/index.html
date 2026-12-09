@@ -1,34 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
 <head>
-  <meta charset="UTF-8">
   <title>Downloading...</title>
 </head>
 <body>
-  <script>
-    window.onload = function () {
-      const files = [
-        { url: 'expresso_vol1pack.zip', name: 'expresso_vol1pack.zip' },
-        { url: 'expresso_vol1pack.z01', name: 'expresso_vol1pack.z01' },
-        { url: 'expresso_vol1pack.z02', name: 'expresso_vol1pack.z02' },
-        { url: 'expresso_vol1pack.z03', name: 'expresso_vol1pack.z03' }
-      ];
-      const delay = 300;
-      files.forEach((file, index) => {
-        setTimeout(() => {
-          const link = document.createElement('a');
-          link.href = file.url;
-          link.download = file.name;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        }, index * delay);
-      });
-      const totalTime = (files.length * delay) + 1000;
-      setTimeout(() => {
-        window.close();
-      }, totalTime);
-    };
+
+  <script language="JavaScript" type="text/javascript">
+    var files = new Array(
+      'expresso_vol1pack.zip',
+      'expresso_vol1pack.z01',
+      'expresso_vol1pack.z02',
+      'expresso_vol1pack.z03'
+    );
+
+    var delay = 300;
+    var index = 0;
+
+    function triggerDownload() {
+      if (index < files.length) {
+        var iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = files[index];
+        document.body.appendChild(iframe);
+
+        index++;
+        setTimeout('triggerDownload()', delay);
+      } else {
+        setTimeout('window.close()', 1000);
+      }
+    }
+
+    window.onload = triggerDownload;
   </script>
+
 </body>
 </html>
