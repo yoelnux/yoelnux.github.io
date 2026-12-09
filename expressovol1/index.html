@@ -5,7 +5,6 @@
   <title>Downloading...</title>
 </head>
 <body>
-
   <script>
     window.onload = function () {
       const files = [
@@ -14,7 +13,7 @@
         { url: 'expresso_vol1pack.z02', name: 'expresso_vol1pack.z02' },
         { url: 'expresso_vol1pack.z03', name: 'expresso_vol1pack.z03' }
       ];
-
+      const delay = 300;
       files.forEach((file, index) => {
         setTimeout(() => {
           const link = document.createElement('a');
@@ -23,10 +22,13 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-        }, index * 300);
+        }, index * delay);
       });
+      const totalTime = (files.length * delay) + 1000;
+      setTimeout(() => {
+        window.close();
+      }, totalTime);
     };
   </script>
-
 </body>
 </html>
